@@ -21,6 +21,7 @@ class NotesController < ApplicationController
     if @note.save
       redirect_to @note, notice: "Note was successfully created."
     else
+      flash.now[:alert] = @note.errors.full_messages.to_sentence
       render :new, status: :unprocessable_entity
     end
   end
@@ -29,6 +30,7 @@ class NotesController < ApplicationController
     if @note.update(note_params)
       redirect_to @note, notice: "Note was successfully updated."
     else
+      flash.now[:alert] = @note.errors.full_messages.to_sentence
       render :edit, status: :unprocessable_entity
     end
   end
