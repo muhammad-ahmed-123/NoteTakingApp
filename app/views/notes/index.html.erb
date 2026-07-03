@@ -1,0 +1,13 @@
+<h1>Notes</h1>
+
+<%= link_to "New Note", new_note_path %>
+
+<ul>
+  <% @notes.each do |note| %>
+    <li>
+      <%= link_to note.title, note %>
+      <%= link_to "Edit", edit_note_path(note) %>
+      <%= button_to "Delete", note, method: :delete, form: { data: { turbo_confirm: "Are you sure?" } } %>
+    </li>
+  <% end %>
+</ul>

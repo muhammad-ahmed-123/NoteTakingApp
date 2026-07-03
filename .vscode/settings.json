@@ -1,0 +1,11 @@
+{
+  "git.autorefresh": true,
+  "git.autofetch": false,
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/tmp/**": true,
+    "**/log/**": true,
+    "**/storage/**": true
+  }
+}
